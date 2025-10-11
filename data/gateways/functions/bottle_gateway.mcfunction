@@ -17,13 +17,21 @@ data modify entity @s Item.tag.X set from storage schwer:sgw_store X
 data modify entity @s Item.tag.Y set from storage schwer:sgw_store Y
 data modify entity @s Item.tag.Z set from storage schwer:sgw_store Z
 
-# Need to use a sign for dynamic lore
+# Need to use a sign for dynamic lore (pre 1.20 (pack ver 15))
 setblock ~ ~ ~ oak_sign{Text1:'[{"text":"Dimension: ","color":"gray","italic":false}, {"nbt":"Dimension","storage":"schwer:sgw_store","color":"gray","italic":false}]', Text2:'[{"text":"Destination: ","color":"gray","italic":false}, {"nbt":"X","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Y","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Z","storage":"schwer:sgw_store","color":"gray","italic":false}]', Text3:'[{"text":"Placement: ","color":"gray","italic":false}, {"nbt":"Placement","storage":"schwer:sgw_store","color":"gray","italic":false}]'}
 
 # Append lore for Dimension, Destination, and Placement
 data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text1
 data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text2
 data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text3
+
+# Need to use a sign for dynamic lore (1.20+ (pack ver 15)); use birch_sign since setblock to same block won't replace, even if different nbt data??
+setblock ~ ~ ~ birch_sign{front_text:{messages:['[{"text":"Dimension: ","color":"gray","italic":false}, {"nbt":"Dimension","storage":"schwer:sgw_store","color":"gray","italic":false}]', '[{"text":"Destination: ","color":"gray","italic":false}, {"nbt":"X","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Y","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Z","storage":"schwer:sgw_store","color":"gray","italic":false}]', '[{"text":"Placement: ","color":"gray","italic":false}, {"nbt":"Placement","storage":"schwer:sgw_store","color":"gray","italic":false}]', '{"text":""}']}}
+
+# Append lore for Dimension, Destination, and Placement
+data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ front_text.messages[0]
+data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ front_text.messages[1]
+data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ front_text.messages[2]
 
 # Remove dynamic lore sign
 setblock ~ ~ ~ air
