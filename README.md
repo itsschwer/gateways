@@ -11,14 +11,11 @@ This data pack aims to provide a balanced, survival-friendly way of placing cust
 
 Each Gateway is one-way only, and requires that the player first travels to the desired location to capture the destination then travel to where they wish to place the Gateway.
 
-Furthermore, each Gateway requires a Dragon's Breath and a Lodestone (which requires Netherite), meaning that creating custom Gateways is:
-1. A late-game quality-of-life feature
-2. Relatively expensive
-    - An Ender Dragon needs to be spawned to obtain Dragon's Breath.
-    - Nether mining needs to occur to obtain Netherite for Lodestones.
-3. Non-renewable *(as per the non-renewable nature of Lodestones)*
+To begin creating Gateways, players must first explore the world first to find Amethyst Shards. As Amethyst Shards are consumed when creating Gateways, players are incentivised to set up a renewable source of Amethyst Shards or ration their limited supplies.
 
 Additionally, Gateways are dimension-locked, meaning that, for example, players can't abuse the Nether distance scaling to travel incredibly far by using Overworld positions for Nether Gateways.
+
+*Note: the recipe for Lodestones was changed in 1.21.5 to require an Iron Ingot instead of a Netherite Ingot. This data pack replaces the Lodestone recipe to use an Amethyst Shard instead, to provide a similar level of balance across all versions of Minecraft this data pack supports.*
 
 ## Guide
 *This data pack was developed in 1.17 (`"pack_format": 7`) but should be compatible with versions using an equivalent or greater `pack_format`, barring major changes to commands/data packs.*
@@ -33,7 +30,7 @@ Additionally, Gateways are dimension-locked, meaning that, for example, players 
 
 ### Gateway Charges
 
-Dropping a Dragon's Breath named either *Gateway Essence* or *Gateway Extract* on any ground with an air block above it will convert it into a *Gateway Charge*.
+Dropping an Amethyst Shard named either *Gateway Essence* or *Gateway Extract* on any ground with an air block above it will convert it into a *Gateway Charge*.
 
 A *Gateway Charge* will remember the coordinates it was dropped at and the dimension it was dropped in. This information can be viewed by hovering over the item when in an inventory. Additionally, the colour of a *Gateway Charge*'s name corresponds with the dimension it was created in.
 
@@ -80,7 +77,7 @@ All existing *Gateway Charges* will remain but cease to be functional (until the
 #### `bottle_gateway`
 Handles the conversion of *Gateway Essences* and *Gateway Extracts* into *Gateway Charges*.
 
-Run from `tick` when a single (i.e. non-stacked) Dragon's Breath named either *Gateway Essence* or *Gateway Extract* lands on ground with an air block above it.
+Run from `tick` when a single (i.e. non-stacked) Amethyst Shard named either *Gateway Essence* or *Gateway Extract* lands on ground with an air block above it.
 
 #### `grant_advancement`
 Handles the logic for granting an advancement to the player who dropped the *Gateway Charge* in creating a Gateway.

@@ -1,12 +1,12 @@
 {
 	"display": {
 		"icon": {
-			"item": "minecraft:dragon_breath",
+			"item": "minecraft:amethyst_shard",
 			"nbt": "{Enchantments:[{}]}"
 		},
 		"title": "Gateways",
 		"frame": "goal",
-		"description": ["",{"text":"Drop a ","color":"#C77AFF"},{"text":"Dragon's Breath","color":"yellow"},{"text":" named ","color":"#C77AFF"},{"text":"Gateway Essence","color":"yellow","italic":true},{"text":" or ","color":"#C77AFF"},{"text":"Gateway Extract","color":"yellow","italic":true},{"text":" to create a ","color":"#C77AFF"},{"text":"Gateway Charge","color":"yellow","italic":true},{"text":"\nv1.2.0","color":"blue","italic":true}],
+		"description": ["",{"text":"Drop an ","color":"#C77AFF"},{"text":"Amethyst Shard","color":"yellow"},{"text":" named ","color":"#C77AFF"},{"text":"Gateway Essence","color":"yellow","italic":true},{"text":" or ","color":"#C77AFF"},{"text":"Gateway Extract","color":"yellow","italic":true},{"text":" to create a ","color":"#C77AFF"},{"text":"Gateway Charge","color":"yellow","italic":true},{"text":"\nv1.2.0","color":"blue","italic":true}],
 		"show_toast": false,
 		"announce_to_chat": false
 	},
