@@ -37,10 +37,10 @@ data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ front_text.m
 setblock ~ ~ ~ air
 
 # Change name and color based on dimension
-data modify entity @s Item.tag.display.Name set value '{"text":"Bottled Gateway","color":"#C77AFF","italic":false}'
-execute if data entity @s {Item: {tag: {Dimension: "minecraft:overworld"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Bottled Gateway","color":"green","italic":false}'
-execute if data entity @s {Item: {tag: {Dimension: "minecraft:the_nether"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Bottled Gateway","color":"red","italic":false}'
-execute if data entity @s {Item: {tag: {Dimension: "minecraft:the_end"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Bottled Gateway","color":"light_purple","italic":false}'
+data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Charge","color":"#C77AFF","italic":false}'
+execute if data entity @s {Item: {tag: {Dimension: "minecraft:overworld"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Charge","color":"green","italic":false}'
+execute if data entity @s {Item: {tag: {Dimension: "minecraft:the_nether"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Charge","color":"red","italic":false}'
+execute if data entity @s {Item: {tag: {Dimension: "minecraft:the_end"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Charge","color":"light_purple","italic":false}'
 
 # Add enchantment glint
 data modify entity @s Item.tag.Enchantments append value {}

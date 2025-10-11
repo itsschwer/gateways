@@ -30,21 +30,21 @@ Additionally, Gateways are dimension-locked, meaning that, for example, players 
 
 ## Mechanics
 
-### Bottled Gateways
+### Gateway Charges
 
-Dropping a Dragon's Breath named either *Gateway Essence* or *Gateway Extract* on any ground with an air block above it will convert it into a Bottled Gateway.
+Dropping a Dragon's Breath named either *Gateway Essence* or *Gateway Extract* on any ground with an air block above it will convert it into a *Gateway Charge*.
 
-A Bottled Gateway will remember the coordinates it was dropped at and the dimension it was dropped in. This information can be viewed by hovering over the item when in an inventory. Additionally, the colour of a Bottled Gateway's name corresponds with the dimension it was created in.
+A *Gateway Charge* will remember the coordinates it was dropped at and the dimension it was dropped in. This information can be viewed by hovering over the item when in an inventory. Additionally, the colour of a *Gateway Charge*'s name corresponds with the dimension it was created in.
 
-Another bit of information remembered by Bottled Gateways is whether it was formed from a *Gateway Essence* or a *Gateway Extract*. This controls how the Gateway will teleport an entity travelling through it.
+A *Gateway Charge* will also remember whether it was formed from a *Gateway Essence* or a *Gateway Extract*. This controls how the Gateway will teleport an entity travelling through it.
 - A *Gateway Essence* will create a Gateway that uses the [default End Gateway teleportation logic](https://minecraft.fandom.com/wiki/End_gateway#Behavior), which searches for the highest full block starting from the north-west corner of an 11 by 11 vertical column centred on the Gateway to place entities *(north to south, west to east)*.
 - A *Gateway Extract* will create a Gateway that positions entities that travel through it exactly to the set destination.
 
-A Bottled Gateway can be reverted back into its previous form by disenchanting it *(through a Grindstone)* and dropping it from an inventory.
+A *Gateway Charge* can be reverted back into its previous form by disenchanting it *(through a Grindstone)* and dropping it from an inventory.
 
 ### Custom Gateways
 
-Dropping a Bottled Gateway on top of a Lodestone in the same dimension the Bottled Gateway was created in will create a Gateway block, replacing the Lodestone.
+Dropping a *Gateway Charge* on top of a Lodestone in the same dimension the *Gateway Charge* was created in will create a Gateway block, replacing the Lodestone.
 
 This Gateway then functions like a regular End Gateway block, teleporting entities that enter it to the set destination.
 
@@ -61,7 +61,7 @@ A Gateway can be reverted back into a Lodestone by igniting a block of TNT direc
 - Resets scoreboard variables (`0`, `match`) for objective `sgw_score`
 - Removes contents `Dimension`, `Placement`, `X`, `Y`, `Z`, `Thrower`, `Candidate` from storage `sgw_store`
 
-Also run internally when a Bottled Gateway is created or consumed.
+Also run internally when a *Gateway Charge* is created or consumed.
 
 #### `clear`
 Removes the presence of this datapack by:
@@ -71,18 +71,18 @@ Removes the presence of this datapack by:
 
 All existing Gateways will remain and continue to be functional.
 <br/>
-All existing Bottled Gateways will remain but cease to be functional (until the datapack is reloaded).
+All existing *Gateway Charges* will remain but cease to be functional (until the datapack is reloaded).
 
 ### Internal
-*Note: Bottled Gateways are defined by the existence of `Item.tag.Placement`.*
+*Note:* Gateway Charges *are defined by the existence of `Item.tag.Placement`.*
 
 #### `bottle_gateway`
-Handles the conversion of *Gateway Essences* and *Gateway Extracts* into Bottled Gateways.
+Handles the conversion of *Gateway Essences* and *Gateway Extracts* into *Gateway Charges*.
 
 Run from `tick` when a single (i.e. non-stacked) Dragon's Breath named either *Gateway Essence* or *Gateway Extract* lands on ground with an air block above it.
 
 #### `grant_advancement`
-Handles the logic for granting an advancement to the player who dropped the Bottled Gateway in creating a Gateway.
+Handles the logic for granting an advancement to the player who dropped the *Gateway Charge* in creating a Gateway.
 
 Run from `place_gateway`.
 
@@ -92,12 +92,12 @@ Sets up this datapack by adding the `sgw_score` scoreboard objective and startin
 Called through Minecraft's *`load.json`*.
 
 #### `place_gateway`
-Handles the creation of Gateways, consuming a Bottled Gateway, and granting an advancement to the player responsible (if applicable).
+Handles the creation of Gateways, consuming a *Gateway Charge*, and granting an advancement to the player responsible (if applicable).
 
-Run from `tick` when a single (i.e. non-stacked) Bottled Gateway lands on a Lodestone in the same dimension it was created in.
+Run from `tick` when a single (i.e. non-stacked) *Gateway Charge* lands on a Lodestone in the same dimension it was created in.
 
 #### `tick`
-The main update loop. Handles the conversion of *Gateway Essences* and *Gateway Extracts* into Bottled Gateways, as well as the creation of custom Gateways.
+The main update loop. Handles the conversion of *Gateway Essences* and *Gateway Extracts* into *Gateway Charges*, as well as the creation of custom Gateways.
 
 Initialises from `load`.
 
@@ -107,11 +107,11 @@ Handles the reversion of Gateways to Lodestones when TNT is lit directly above a
 Run from `tick` on lit TNT.
 
 #### `unbottle_gateway`
-Reverts dropped, disechanted Bottled Gateways back into *Gateway Essences* and *Gateway Extracts*.
+Reverts dropped, disechanted *Gateway Charges* back into *Gateway Essences* and *Gateway Extracts*.
 
 This will remove all existing lore on the item, which may cause loss of such data.
 
-Run from `tick` on any Bottled Gateway item entities.
+Run from `tick` on any *Gateway Charge* item entities.
 
 ## References
 *(Roughly in personal use order)*
