@@ -1,0 +1,33 @@
+{id: "minecraft:amethyst_shard", count: 1, components: {
+        "minecraft:lore": [
+            {italic: 0b, extra: [
+                    {italic: 0b, text: "minecraft:overworld", color: "gray"
+                    }
+                ], text: "Dimension: ", color: "gray"
+            },
+            {italic: 0b, extra: [
+                    {italic: 0b, text: "", color: "gray"
+                    },
+                    {italic: 0b, text: " / ", color: "gray"
+                    },
+                    {italic: 0b, text: "", color: "gray"
+                    },
+                    {italic: 0b, text: " / ", color: "gray"
+                    },
+                    {italic: 0b, text: "", color: "gray"
+                    }
+                ], text: "Destination: ", color: "gray"
+            },
+            {italic: 0b, extra: [
+                    {italic: 0b, text: "Exact", color: "gray"
+                    }
+                ], text: "Placement: ", color: "gray"
+            }
+        ],
+        "minecraft:custom_name": {italic: 0b, text: "Gateway Charge", color: "green"
+        },
+        "minecraft:enchantment_glint_override": 1b,
+        "minecraft:custom_data": {Placement: "Exact", Y: 63, Dimension: "minecraft:overworld", Z: 32, X: 16
+        }
+    }
+}

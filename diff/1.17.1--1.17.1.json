@@ -1,0 +1,64 @@
+{id: "minecraft:amethyst_shard", Count: 1b, tag: {RepairCost: 0, Placement: "Exact", display: {Lore: ['{
+                    "italic": false,
+                    "color": "gray",
+                    "extra": [
+                        {
+                            "italic": false,
+                            "color": "gray",
+                            "text": "minecraft:overworld"
+                        }
+                    ],
+                    "text": "Dimension: "
+                }', '{
+                    "italic": false,
+                    "color": "gray",
+                    "extra": [
+                        {
+                            "italic": false,
+                            "color": "gray",
+                            "text": "16"
+                        },
+                        {
+                            "italic": false,
+                            "color": "gray",
+                            "text": " / "
+                        },
+                        {
+                            "italic": false,
+                            "color": "gray",
+                            "text": "63"
+                        },
+                        {
+                            "italic": false,
+                            "color": "gray",
+                            "text": " / "
+                        },
+                        {
+                            "italic": false,
+                            "color": "gray",
+                            "text": "32"
+                        }
+                    ],
+                    "text": "Destination: "
+                }', '{
+                    "italic": false,
+                    "color": "gray",
+                    "extra": [
+                        {
+                            "italic": false,
+                            "color": "gray",
+                            "text": "Exact"
+                        }
+                    ],
+                    "text": "Placement: "
+                }'
+            ], Name: '{
+                "text": "Gateway Charge",
+                "color": "green",
+                "italic": false
+            }'
+        }, Enchantments: [
+            {}
+        ], X: 16, Y: 63, Z: 32, Dimension: "minecraft:overworld"
+    }
+}

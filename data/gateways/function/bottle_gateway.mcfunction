@@ -19,22 +19,16 @@ data modify entity @s Item.components."minecraft:custom_data".Z set from storage
 
 # Need to use a sign for dynamic lore (pre 1.20 (pack ver 15))
 setblock ~ ~ ~ oak_sign{Text1:'[{"text":"Dimension: ","color":"gray","italic":false}, {"nbt":"Dimension","storage":"schwer:sgw_store","color":"gray","italic":false}]', Text2:'[{"text":"Destination: ","color":"gray","italic":false}, {"nbt":"X","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Y","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Z","storage":"schwer:sgw_store","color":"gray","italic":false}]', Text3:'[{"text":"Placement: ","color":"gray","italic":false}, {"nbt":"Placement","storage":"schwer:sgw_store","color":"gray","italic":false}]'}
-
 # Append lore for Dimension, Destination, and Placement
-data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ Text1
-data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ Text2
-data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ Text3
+data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text1
+data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text2
+data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text3
 
 # Need to use a sign for dynamic lore (1.20+ (pack ver 15)); use birch_sign since setblock to same block won't replace, even if different nbt data??
-setblock ~ ~ ~ birch_sign{allow_op_features:1b, front_text:{messages:[[{"text":"Dimension: ","color":"gray","italic":false}, {"nbt":"Dimension","storage":"schwer:sgw_store","color":"gray","italic":false}], [{"text":"Destination: ","color":"gray","italic":false}, {"nbt":"X","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Y","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Z","storage":"schwer:sgw_store","color":"gray","italic":false}], [{"text":"Placement: ","color":"gray","italic":false}, {"nbt":"Placement","storage":"schwer:sgw_store","color":"gray","italic":false}], {"text":""}]}}
-
+setblock ~ ~ ~ birch_sign{allow_op_features:1b, front_text:{messages:[[{"text":"Dimension: ","color":"gray","italic":false}, {"nbt":"Dimension","storage":"schwer:sgw_store","interpret":true,"color":"gray","italic":false}], [{"text":"Destination: ","color":"gray","italic":false}, {"nbt":"X","storage":"schwer:sgw_store","interpret":false,"color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Y","storage":"schwer:sgw_store","interpret":false,"color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Z","storage":"schwer:sgw_store","interpret":false,"color":"gray","italic":false}], [{"text":"Placement: ","color":"gray","italic":false}, {"nbt":"Placement","storage":"schwer:sgw_store","interpret":true,"color":"gray","italic":false}], {"text":""}]}}
 # Text resolves with extra nested styling in some update?? Manually restructure
-data modify block ~ ~ ~ front_text.messages[0].extra[].text set from block ~ ~ ~ front_text.messages[0].extra[].extra[].text
-data remove block ~ ~ ~ front_text.messages[0].extra[].extra
-data modify block ~ ~ ~ front_text.messages[2].extra[].text set from block ~ ~ ~ front_text.messages[2].extra[].extra[].text
 data remove block ~ ~ ~ front_text.messages[2].extra[].extra
 data modify block ~ ~ ~ front_text.messages[1].extra[].extra[].color set value "gray"
-
 # Append lore for Dimension, Destination, and Placement
 data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ front_text.messages[0]
 data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ front_text.messages[1]
