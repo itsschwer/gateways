@@ -15,16 +15,22 @@ To begin creating Gateways, players must first explore the world first to find A
 
 Additionally, Gateways are dimension-locked, meaning that, for example, players can't abuse the Nether distance scaling to travel incredibly far by using Overworld positions for Nether Gateways.
 
-*Note: the recipe for Lodestones was changed in 1.21.5 to require an Iron Ingot instead of a Netherite Ingot. This data pack replaces the Lodestone recipe to use an Amethyst Shard instead, to provide a similar level of balance across all versions of Minecraft this data pack supports.*
+> ~~*Note: the recipe for Lodestones was changed in 1.21.5 to require an Iron Ingot instead of a Netherite Ingot. This data pack replaces the Lodestone recipe to use an Amethyst Shard instead, to provide a similar level of balance across all versions of Minecraft this data pack supports.*~~
 
-## Guide
-*This data pack was developed in 1.17 (`"pack_format": 7`) but should be compatible with versions using an equivalent or greater `pack_format`, barring major changes to commands/data packs.*
+## Usage
 
 1. Download:
     - [Repository as a `.zip`](https://github.com/itsschwer/gateways/archive/refs/heads/master.zip) *(Code > Download ZIP)*
     - [Release](https://github.com/itsschwer/gateways/releases) *(will need to unzip before installing into a save)*
 2. Install into a save like any other data pack.
-3. Open the advancement menu to the *Schwer* tab to view the intended hints.
+3. Open the advancement menu to the *schwer* tab to view the intended hints.
+
+> *This data pack was developed for 26.3 (data pack format 121) but should be compatible with versions using an equivalent or greater data pack format, barring breaking changes to commands or data packs.*
+>
+> ----
+> *This data pack was originally developed in 1.17 (data pack format 7) and updated to be compatible up to at least 1.20.1 (data pack format 15).*
+>
+> *While backwards compatibility was an ideal, 1.20.5 (data pack format 41) introduced many breaking changes and now the trade-off does not seem worth it.*
 
 ## Mechanics
 
