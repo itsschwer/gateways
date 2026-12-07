@@ -4,14 +4,21 @@ data remove entity @s Item.components."minecraft:lore"
 
 # Rename
 data modify entity @s Item.components."minecraft:custom_name" set value {"text":"Gateway Essence"}
-execute if data entity @s {Item: {tag: {Placement: "Exact"}}} run data modify entity @s Item.components."minecraft:custom_name" set value {"text":"Gateway Extract"}
+execute if data entity @s {Item: {components: {"minecraft:custom_data": {Placement: "Exact"}}}} run data modify entity @s Item.components."minecraft:custom_name" set value {"text":"Gateway Extract"}
 
 # Remove custom tags
-data remove entity @s Item.tag.Dimension
-data remove entity @s Item.tag.X
-data remove entity @s Item.tag.Y
-data remove entity @s Item.tag.Z
-data remove entity @s Item.tag.Placement
+data remove entity @s Item.components."minecraft:custom_data".Dimension
+data remove entity @s Item.components."minecraft:custom_data".X
+data remove entity @s Item.components."minecraft:custom_data".Y
+data remove entity @s Item.components."minecraft:custom_data".Z
+data remove entity @s Item.components."minecraft:custom_data".Placement
+
+# potentially remove custom_data root, so can stack with vanilla named items,
+# but may intefere with other datapacks?
+# currently results in {"minecraft:custom_data": {}}
+
+# Remove enchantment_glint_override (guard condition)
+data remove entity @s Item.components."minecraft:enchantment_glint_override"
 
 # Allow immediate pickup
 data modify entity @s PickupDelay set value 0

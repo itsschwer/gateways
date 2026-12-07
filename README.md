@@ -72,7 +72,7 @@ All existing Gateways will remain and continue to be functional.
 All existing *Gateway Charges* will remain but cease to be functional (until the data pack is reloaded).
 
 ### Internal
-*Note:* Gateway Charges *are defined by the existence of `Item.tag.Placement`.*
+*Note:* Gateway Charges *are defined by the existence of `Item.components."minecraft:custom_data".Placement`.*
 
 #### `bottle_gateway`
 Handles the conversion of *Gateway Essences* and *Gateway Extracts* into *Gateway Charges*.
