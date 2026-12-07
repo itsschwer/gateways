@@ -1,18 +1,37 @@
 {
-	"display": {
-		"icon": {
-			"item": "minecraft:lodestone",
-			"nbt": "{Enchantments:[{}]}"
-		},
-		"title": "To Infinity and Beyond",
-		"description": ["",{"text":"Create a Gateway by dropping a ","color":"#C77AFF"},{"text":"Gateway Charge","color":"yellow","italic":true},{"text":" on top of a ","color":"#C77AFF"},{"text":"Lodestone","color":"yellow"}],
-		"show_toast": true,
-		"announce_to_chat": true
-	},
-	"parent": "gateways:gateways",
-	"criteria": {
-		"command": {
-			"trigger": "minecraft:impossible"
-		}
-	}
+    "display": {
+        "icon": {
+            "item": "minecraft:lodestone",
+            "nbt": "{Enchantments:[{}]}"
+        },
+        "title": "To Infinity and Beyond",
+        "description": [
+            "",
+            {
+                "text": "Create a Gateway by dropping a ",
+                "color": "#C77AFF"
+            },
+            {
+                "text": "Gateway Charge",
+                "color": "yellow",
+                "italic": true
+            },
+            {
+                "text": " on top of a ",
+                "color": "#C77AFF"
+            },
+            {
+                "text": "Lodestone",
+                "color": "yellow"
+            }
+        ],
+        "show_toast": true,
+        "announce_to_chat": true
+    },
+    "parent": "gateways:gateways",
+    "criteria": {
+        "command": {
+            "trigger": "minecraft:impossible"
+        }
+    }
 }
