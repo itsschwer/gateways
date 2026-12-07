@@ -38,7 +38,7 @@ A *Gateway Charge* will also remember whether it was formed from a *Gateway Esse
 - A *Gateway Essence* will create a Gateway that uses the [default End Gateway teleportation logic](https://minecraft.fandom.com/wiki/End_gateway#Behavior), which searches for the highest full block starting from the north-west corner of an 11 by 11 vertical column centred on the Gateway to place entities *(north to south, west to east)*.
 - A *Gateway Extract* will create a Gateway that positions entities that travel through it exactly to the set destination.
 
-A *Gateway Charge* can be reverted back into its previous form by disenchanting it *(through a Grindstone)* and dropping it from an inventory.
+A *Gateway Charge*, *Gateway Essence*, or *Gateway Extract* can be reverted back into an Amethyst Shard by crafting itself.
 
 ### Custom Gateways
 
@@ -103,13 +103,6 @@ Initialises from `load`.
 Handles the reversion of Gateways to Lodestones when TNT is lit directly above a Gateway, consuming the TNT (no explosion).
 
 Run from `tick` on lit TNT.
-
-#### `unbottle_gateway`
-Reverts dropped, disechanted *Gateway Charges* back into *Gateway Essences* and *Gateway Extracts*.
-
-This will remove all existing lore on the item, which may cause loss of such data.
-
-Run from `tick` on any *Gateway Charge* item entities.
 
 ## References
 *(Roughly in personal use order)*
