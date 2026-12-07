@@ -1,8 +1,10 @@
 {
     "display": {
         "icon": {
-            "item": "minecraft:golden_carrot",
-            "nbt": "{Enchantments:[{}]}"
+            "id": "minecraft:golden_carrot",
+            "components": {
+                "minecraft:enchantment_glint_override": true
+            }
         },
         "title": "Schwer          ",
         "frame": "goal",
@@ -18,7 +20,7 @@
                 "italic": true
             }
         ],
-        "background": "minecraft:textures/block/quartz_block_bottom.png",
+        "background": "minecraft:block/quartz_block_bottom",
         "show_toast": false,
         "announce_to_chat": false
     },

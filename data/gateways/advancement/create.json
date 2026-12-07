@@ -1,8 +1,10 @@
 {
     "display": {
         "icon": {
-            "item": "minecraft:lodestone",
-            "nbt": "{Enchantments:[{}]}"
+            "id": "minecraft:lodestone",
+            "components": {
+                "minecraft:enchantment_glint_override": true
+            }
         },
         "title": "To Infinity and Beyond",
         "description": [
