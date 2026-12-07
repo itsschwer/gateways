@@ -123,3 +123,4 @@ Run from `tick` on any *Gateway Charge* item entities.
     - *Used to get basic syntax for `/setblock` with sign text*
 - [u/TinyBreadBigMouth — Compare NBT strings](https://old.reddit.com/r/MinecraftCommands/comments/a3kg1x/most_efficient_way_to_compare_strings_in_114/)
     - *Provided a method of conditionally executing commands depending on NBT comparison*
+- [Misode's Technical Changelog](https://misode.github.io/changelog?tags=breaking)
