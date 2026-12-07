@@ -27,7 +27,6 @@ data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text3
 # Need to use a sign for dynamic lore (1.20+ (pack ver 15)); use birch_sign since setblock to same block won't replace, even if different nbt data??
 setblock ~ ~ ~ birch_sign{allow_op_features:1b, front_text:{messages:[[{"text":"Dimension: ","color":"gray","italic":false}, {"nbt":"Dimension","storage":"schwer:sgw_store","interpret":true,"color":"gray","italic":false}], [{"text":"Destination: ","color":"gray","italic":false}, {"nbt":"X","storage":"schwer:sgw_store","interpret":false,"color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Y","storage":"schwer:sgw_store","interpret":false,"color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Z","storage":"schwer:sgw_store","interpret":false,"color":"gray","italic":false}], [{"text":"Placement: ","color":"gray","italic":false}, {"nbt":"Placement","storage":"schwer:sgw_store","interpret":true,"color":"gray","italic":false}], {"text":""}]}}
 # Text resolves with extra nested styling in some update?? Manually restructure
-data remove block ~ ~ ~ front_text.messages[2].extra[].extra
 data modify block ~ ~ ~ front_text.messages[1].extra[].extra[].color set value "gray"
 # Append lore for Dimension, Destination, and Placement
 data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ front_text.messages[0]
