@@ -25,12 +25,15 @@ Additionally, Gateways are dimension-locked, meaning that, for example, players 
 2. Install into a save like any other data pack.
 3. Open the advancement menu to the *schwer* tab to view the intended hints.
 
-> *This data pack was developed for 26.3 (data pack format 121) but should be compatible with versions using an equivalent or greater data pack format, barring breaking changes to commands or data packs.*
->
-> ----
+### Versions
+
+This data pack was developed for 26.3 (data pack format 121) but should be compatible with versions using an equivalent or greater data pack format, barring breaking changes to commands or data packs.
+
 > *This data pack was originally developed in 1.17 (data pack format 7) and updated to be compatible up to at least 1.20.1 (data pack format 15).*
 >
-> *While backwards compatibility was an ideal, 1.20.5 (data pack format 41) introduced many breaking changes and now the trade-off does not seem worth it.*
+> *While backwards compatibility was an ideal, later updates introduced many breaking changes and now the trade-off does not seem worth it (and the implementation of overlays seems messy).*
+> - *1.20.5 (data pack format 41) — replaced item tags with components, among other changes*
+> - *1.21 (data pack format 48) — changed folder names so would have to duplicate files for backwards compatibility*
 
 ## Mechanics
 
