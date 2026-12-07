@@ -1,10 +1,10 @@
 # Remove lore
 #! Would also remove lore from other sources, not sure how to address.
-data remove entity @s Item.tag.display.Lore
+data remove entity @s Item.components."minecraft:lore"
 
 # Rename
-data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Essence"}'
-execute if data entity @s {Item: {tag: {Placement: "Exact"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Extract"}'
+data modify entity @s Item.components."minecraft:custom_name" set value {"text":"Gateway Essence"}
+execute if data entity @s {Item: {tag: {Placement: "Exact"}}} run data modify entity @s Item.components."minecraft:custom_name" set value {"text":"Gateway Extract"}
 
 # Remove custom tags
 data remove entity @s Item.tag.Dimension

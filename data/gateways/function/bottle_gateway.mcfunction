@@ -5,7 +5,7 @@ execute as @s[predicate=gateways:in_overworld] run data modify storage schwer:sg
 execute as @s[predicate=gateways:in_the_nether] run data modify storage schwer:sgw_store Dimension set value "minecraft:the_nether"
 execute as @s[predicate=gateways:in_the_end] run data modify storage schwer:sgw_store Dimension set value "minecraft:the_end"
 data modify storage schwer:sgw_store Placement set value "Default"
-execute if data entity @s {Item: {tag: {display: {Name: '{"text":"Gateway Extract"}'}}}} run data modify storage schwer:sgw_store Placement set value "Exact"
+execute if data entity @s {Item: {components: {"minecraft:custom_name": "Gateway Extract"}}} run data modify storage schwer:sgw_store Placement set value "Exact"
 execute store result storage schwer:sgw_store X int 1 run data get entity @s Pos[0]
 execute store result storage schwer:sgw_store Y int 1 run data get entity @s Pos[1]
 execute store result storage schwer:sgw_store Z int 1 run data get entity @s Pos[2]
@@ -21,32 +21,39 @@ data modify entity @s Item.tag.Z set from storage schwer:sgw_store Z
 setblock ~ ~ ~ oak_sign{Text1:'[{"text":"Dimension: ","color":"gray","italic":false}, {"nbt":"Dimension","storage":"schwer:sgw_store","color":"gray","italic":false}]', Text2:'[{"text":"Destination: ","color":"gray","italic":false}, {"nbt":"X","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Y","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Z","storage":"schwer:sgw_store","color":"gray","italic":false}]', Text3:'[{"text":"Placement: ","color":"gray","italic":false}, {"nbt":"Placement","storage":"schwer:sgw_store","color":"gray","italic":false}]'}
 
 # Append lore for Dimension, Destination, and Placement
-data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text1
-data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text2
-data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ Text3
+data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ Text1
+data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ Text2
+data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ Text3
 
 # Need to use a sign for dynamic lore (1.20+ (pack ver 15)); use birch_sign since setblock to same block won't replace, even if different nbt data??
-setblock ~ ~ ~ birch_sign{front_text:{messages:['[{"text":"Dimension: ","color":"gray","italic":false}, {"nbt":"Dimension","storage":"schwer:sgw_store","color":"gray","italic":false}]', '[{"text":"Destination: ","color":"gray","italic":false}, {"nbt":"X","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Y","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Z","storage":"schwer:sgw_store","color":"gray","italic":false}]', '[{"text":"Placement: ","color":"gray","italic":false}, {"nbt":"Placement","storage":"schwer:sgw_store","color":"gray","italic":false}]', '{"text":""}']}}
+setblock ~ ~ ~ birch_sign{allow_op_features:1b, front_text:{messages:[[{"text":"Dimension: ","color":"gray","italic":false}, {"nbt":"Dimension","storage":"schwer:sgw_store","color":"gray","italic":false}], [{"text":"Destination: ","color":"gray","italic":false}, {"nbt":"X","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Y","storage":"schwer:sgw_store","color":"gray","italic":false}, {"text":" / ","color":"gray","italic":false}, {"nbt":"Z","storage":"schwer:sgw_store","color":"gray","italic":false}], [{"text":"Placement: ","color":"gray","italic":false}, {"nbt":"Placement","storage":"schwer:sgw_store","color":"gray","italic":false}], {"text":""}]}}
+
+# Text resolves with extra nested styling in some update?? Manually restructure
+data modify block ~ ~ ~ front_text.messages[0].extra[].text set from block ~ ~ ~ front_text.messages[0].extra[].extra[].text
+data remove block ~ ~ ~ front_text.messages[0].extra[].extra
+data modify block ~ ~ ~ front_text.messages[2].extra[].text set from block ~ ~ ~ front_text.messages[2].extra[].extra[].text
+data remove block ~ ~ ~ front_text.messages[2].extra[].extra
+data modify block ~ ~ ~ front_text.messages[1].extra[].extra[].color set value "gray"
 
 # Append lore for Dimension, Destination, and Placement
-data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ front_text.messages[0]
-data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ front_text.messages[1]
-data modify entity @s Item.tag.display.Lore append from block ~ ~ ~ front_text.messages[2]
+data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ front_text.messages[0]
+data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ front_text.messages[1]
+data modify entity @s Item.components."minecraft:lore" append from block ~ ~ ~ front_text.messages[2]
 
 # Remove dynamic lore sign
-setblock ~ ~ ~ air
+# setblock ~ ~ ~ air
 
 # Change name and color based on dimension
-data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Charge","color":"#C77AFF","italic":false}'
-execute if data entity @s {Item: {tag: {Dimension: "minecraft:overworld"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Charge","color":"green","italic":false}'
-execute if data entity @s {Item: {tag: {Dimension: "minecraft:the_nether"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Charge","color":"red","italic":false}'
-execute if data entity @s {Item: {tag: {Dimension: "minecraft:the_end"}}} run data modify entity @s Item.tag.display.Name set value '{"text":"Gateway Charge","color":"light_purple","italic":false}'
+data modify entity @s Item.components."minecraft:custom_name" set value {"text":"Gateway Charge","color":"#C77AFF","italic":false}
+execute if data entity @s {Item: {tag: {Dimension: "minecraft:overworld"}}} run data modify entity @s Item.components."minecraft:custom_name" set value {"text":"Gateway Charge","color":"green","italic":false}
+execute if data entity @s {Item: {tag: {Dimension: "minecraft:the_nether"}}} run data modify entity @s Item.components."minecraft:custom_name" set value {"text":"Gateway Charge","color":"red","italic":false}
+execute if data entity @s {Item: {tag: {Dimension: "minecraft:the_end"}}} run data modify entity @s Item.components."minecraft:custom_name" set value {"text":"Gateway Charge","color":"light_purple","italic":false}
 
 # Add enchantment glint
-data modify entity @s Item.tag.Enchantments append value {}
+data modify entity @s Item.components.enchantment_glint_override set value 1b
 
 # Play sound for feedback
 playsound minecraft:block.amethyst_cluster.place master @a ~ ~ ~
 
 
-function gateways:clean
+# function gateways:clean
